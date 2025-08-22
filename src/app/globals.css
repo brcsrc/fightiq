@@ -1,26 +1,192 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+
+  /* Neutrals (unchanged) */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Thai palette */
+  --primary: #2d2a4a;               /* Thai blue */
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: #a51931;                /* Thai red */
+  --accent-foreground: #ffffff;
+  --destructive: #a51931;           
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: #3b3a69;                  /* blue-ish focus ring */
+
+  /* Charts (blue/red forward) */
+  --chart-1: #2563eb;  /* blue */
+  --chart-2: #ef4444;  /* red  */
+  --chart-3: #0ea5e9;  /* light blue */
+  --chart-4: #22c55e;  /* green */
+  --chart-5: #f59e0b;  /* amber */
+
+  /* Sidebar */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #2d2a4a;            /* Thai blue */
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #a51931;             /* Thai red */
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: #3b3a69;
+}
+
+.dark {
+  /* Dark neutrals */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Thai palette (brighter for dark) */
+  --primary: #3b3a69;               /* brighter Thai blue */
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: #c92a3f;                /* brighter Thai red */
+  --accent-foreground: #ffffff;
+  --destructive: #c92a3f;
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #5564bf;                  /* brighter blue ring */
+
+  /* Charts (dark) */
+  --chart-1: #60a5fa;  /* blue */
+  --chart-2: #f87171;  /* red  */
+  --chart-3: #38bdf8;  /* light blue */
+  --chart-4: #34d399;  /* green */
+  --chart-5: #fbbf24;  /* amber */
+
+  /* Sidebar (dark) */
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #3b3a69;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #c92a3f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: #5564bf;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hide the bottom-left Next/Vercel badge/toolbar */
+.fixed.bottom-4.left-4,
+.vercel-toolbar,
+[data-vercel-toolbar],
+.__next-devtools-badge,
+.nextjs-portal {
+  display: none !important;
 }
+
+/* === FightIQ brand helpers  === */
+:root {
+  --brand-red: #e11d48;  /* rose-600 */
+  --brand-blue: #1d4ed8; /* blue-700 */
+  --brand-white: #ffffff;
+}
+
+/* Utility layers for subtle motion & texture */
+@layer utilities {
+  /* Animated gradient pan (for text or bg) */
+  @keyframes bg-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-bg-pan {
+    animation: bg-pan 12s ease-in-out infinite;
+    background-size: 200% 200%;
+  }
+
+  /* Gentle float for cards/screenshots */
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+  }
+  .animate-float { animation: float 7s ease-in-out infinite; }
+
+  /* Soft grid for texture */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, currentColor 12%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, currentColor 12%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: .25;
+    pointer-events: none;
+  }
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(60% 60% at 50% 35%, #000 60%, transparent 100%);
+            mask-image: radial-gradient(60% 60% at 50% 35%, #000 60%, transparent 100%);
+  }
+}
+
