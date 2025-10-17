@@ -1,7 +1,7 @@
 # 🥊 FightIQ — Muay Thai Training & Recovery Tracker
 
 > Track fight-camp work, visualize routes/HR, and get a daily recovery signal.  
-> Full‑stack: **Django REST + PostgreSQL** backend, **Next.js + Tailwind** frontend, with **Strava** and **Google Maps** integration — plus an **AI Coach** powered by OpenAI.
+> Full‑stack: **Django REST + PostgreSQL** backend, **Next.js + Tailwind** frontend, with **Strava** and **Google Maps** integration, plus an **AI Coach** powered by OpenAI.
 
 ---
 
@@ -151,7 +151,8 @@
 
 This visual overview shows FightIQ’s full-stack design — including the **database schema**, **class structure**, and **user flow** from login to analytics.
 
-![FightIQ Architecture and ER Diagram](./Personal%20Project.png)
+[![FightIQ Architecture and ER Diagram](./Personal%20Project.png)](https://www.tldraw.com/f/gMivjrMCJxXHr3T97tMDY?d=v-4337.-2260.12401.6390.P4OwfbG2IqIayjvPeRtv6)
+
 
 **Includes:**
 - **ER Diagram (top right):** Core entities — `User`, `Workout`, `StravaActivity`, `WorkoutType`, `Checkin`, `RecoveryScore`, and `ChatLog` — and their relationships.  
@@ -172,4 +173,5 @@ This visual overview shows FightIQ’s full-stack design — including the **dat
 ## 👤 Author
 **Tymour Aidabole** — Former U.S. Army Ranger • B.A. Computer Science, Columbia University  
 LinkedIn: https://www.linkedin.com/in/tymour-aidabole-1284b0159/
+
 GitHub: https://github.com/tymourknots
