@@ -124,7 +124,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # CORS / CSRF (single FRONTEND_URL from .env)
 # -------------------------------------------------------------------
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
-# Optional: also allow 127.0.0.1 if you sometimes open the site that way
+# Optional: also allow 127.0.0.1 if sometimes open the site that way
 ALT_FRONTEND_URL = FRONTEND_URL.replace("localhost", "127.0.0.1") if "localhost" in FRONTEND_URL else None
 
 CORS_ALLOWED_ORIGINS = [FRONTEND_URL] + ([ALT_FRONTEND_URL] if ALT_FRONTEND_URL else [])
