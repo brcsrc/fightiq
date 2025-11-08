@@ -1,0 +1,22 @@
+# Django and core framework
+Django==5.2.5
+djangorestframework
+
+# Database
+psycopg2-binary
+
+# CORS and middleware
+django-cors-headers
+
+# Environment variables
+python-dotenv
+
+# HTTP requests (for Strava API)
+requests
+
+# OpenAI integration (for AI Coach)
+openai
+
+# Testing
+pytest
+pytest-django
